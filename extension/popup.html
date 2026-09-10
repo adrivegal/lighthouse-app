@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lighthouse GPSR KB</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 300px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 13px;
+    background: #0f1b2d;
+    color: #f2f6fc;
+  }
+  .header {
+    padding: 12px 14px 10px;
+    background: linear-gradient(135deg, #1e3a5f, #0f1b2d);
+    border-bottom: 1px solid #28344c;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .header h1 { font-size: 14px; font-weight: 700; color: #60a5fa; }
+  .header .version { font-size: 10px; color: #9bacc6; margin-left: auto; }
+  .kb-status {
+    padding: 8px 14px;
+    background: #18233a;
+    border-bottom: 1px solid #28344c;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #9bacc6;
+  }
+  .kb-status .count { font-weight: 600; color: #60a5fa; }
+  .actions {
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .btn {
+    padding: 7px 12px;
+    border-radius: 6px;
+    border: 1px solid #28344c;
+    background: #18233a;
+    color: #f2f6fc;
+    font-size: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 150ms;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .btn:hover { background: #1e3a5f; border-color: #60a5fa; }
+  .btn.primary { background: #1d4ed8; border-color: #2563eb; }
+  .btn.primary:hover { background: #2563eb; }
+  .footer {
+    padding: 8px 14px;
+    font-size: 10px;
+    color: #475569;
+    border-top: 1px solid #28344c;
+    text-align: center;
+  }
+  #status-msg {
+    padding: 6px 14px;
+    font-size: 11px;
+    color: #34d399;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <span>🔦</span>
+  <h1>Lighthouse</h1>
+  <span class="version">v1.0.0</span>
+</div>
+<div class="kb-status">
+  <span>KB Cristina Josan</span>
+  <span class="count" id="kb-count">Cargando...</span>
+</div>
+<div id="status-msg"></div>
+<div class="actions">
+  <button class="btn primary" id="btn-dashboard">
+    <span>📊</span> Abrir Dashboard
+  </button>
+  <button class="btn" id="btn-sync">
+    <span>🔄</span> Sincronizar KB desde Excel
+  </button>
+  <button class="btn" id="btn-toggle">
+    <span>🟢</span> <span id="toggle-label">Lighthouse activo</span>
+  </button>
+</div>
+<div class="footer">
+  Data: Cristina Josan (@cibotarc) · Compilado por adrialob
+</div>
+<script src="popup.js"></script>
+</body>
+</html>

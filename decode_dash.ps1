@@ -1,0 +1,1 @@
+﻿$p=[string]"C:\Users\adrialob\Documents\Lighthouse Base de datos\lighthouse-app\extension\dashboard.html";$b64=(Get-Content $p -Raw).Trim();$bytes=[Convert]::FromBase64String($b64);$html=[System.Text.Encoding]::UTF8.GetString($bytes);[System.IO.File]::WriteAllText($p,$html,[System.Text.Encoding]::UTF8);Write-Output ("DONE:"+$html.Length)

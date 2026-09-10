@@ -1,0 +1,1 @@
+$p='C:\Users\adrialob\Documents\Lighthouse Base de datos\lighthouse-app\extension\background.js';$b=[System.IO.File]::ReadAllBytes($p);if($b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq 0xBF){$nb=$b[3..($b.Length-1)];[System.IO.File]::WriteAllBytes($p,$nb);Write-Output 'BOM_REMOVED_SIZE:'+$nb.Length}else{Write-Output 'NO_BOM'}

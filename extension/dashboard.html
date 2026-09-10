@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lighthouse Dashboard</title>
+<style>
+:root{--bg:#0a1628;--surf:#111e35;--surf2:#18293d;--brd:#1e3050;--txt:#e8f0fe;--txt2:#8fa8c8;--acc:#3b82f6;--acc2:#60a5fa;--hr:#ef4444;--mr:#f59e0b;--fp:#10b981;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,sans-serif;font-size:13px;min-height:100vh;}
+.nav{background:var(--surf);border-bottom:1px solid var(--brd);padding:0 20px;display:flex;align-items:center;height:52px;position:sticky;top:0;z-index:100;}
+.brand{font-size:16px;font-weight:700;color:var(--acc2);margin-right:24px;}
+.tab{padding:0 16px;height:52px;display:flex;align-items:center;border-bottom:2px solid transparent;color:var(--txt2);cursor:pointer;font-size:13px;}
+.tab.active{color:var(--acc2);border-bottom-color:var(--acc2);}
+.sp{flex:1;}
+.kb-badge{font-size:11px;color:var(--txt2);background:var(--surf2);padding:3px 8px;border-radius:10px;border:1px solid var(--brd);}
+.kb-badge span{color:var(--acc2);font-weight:600;}
+.view{display:none;padding:20px;max-width:1200px;margin:0 auto;}
+.view.active{display:block;}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px;}
+.sc{background:var(--surf);border:1px solid var(--brd);border-radius:10px;padding:14px;}
+.sc .lbl{font-size:11px;color:var(--txt2);margin-bottom:4px;}
+.sc .val{font-size:24px;font-weight:700;}
+.sc.hr .val{color:var(--hr);} .sc.mr .val{color:var(--mr);} .sc.fp .val{color:var(--fp);} .sc.tot .val{color:var(--acc2);}
+.sbar{display:flex;gap:8px;margin-bottom:16px;align-items:center;}
+.sinp{flex:1;background:var(--surf);border:1px solid var(--brd);border-radius:8px;padding:8px 12px;color:var(--txt);font-size:13px;outline:none;}
+.sinp:focus{border-color:var(--acc);}
+.fsel{background:var(--surf);border:1px solid var(--brd);border-radius:8px;padding:8px 10px;color:var(--txt);font-size:12px;outline:none;cursor:pointer;}
+.tw{background:var(--surf);border:1px solid var(--brd);border-radius:10px;overflow:hidden;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+thead th{background:var(--surf2);padding:10px 12px;text-align:left;font-size:11px;font-weight:600;color:var(--txt2);border-bottom:1px solid var(--brd);white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--brd);cursor:pointer;transition:background 100ms;}
+tbody tr:hover{background:var(--surf2);}
+td{padding:9px 12px;vertical-align:top;max-width:250px;}
+.tdc{overflow:hidden;text-overflow:ellipsis;white-space:nowraw;display:block;}
+.badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;}
+.bhr{background:var(--hr);color:#fff;} .bmr{background:var(--mr);color:#fff;} .bfp{background:var(--fp);color:#fff;} .blr{background:#6366f1;color:#fff;}
+.bsl{background:#4a154b;color:#e8d5ff;} .bol{background:#0078d4;color:#fff;}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;}
+.mo.open{display:flex;}
+.modal{background:var(--surf);border:1px solid var(--brd);border-radius:12px;width:100%;max-width:700px;max-height:85vh;overflow-y:auto;padding:24px;}
+.mh{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;gap:12px;}
+.mt{font-size:15px;font-weight:600;}
+.mc{background:none;border:none;color:var(--txt2);font-size:18px;cursor:pointer;}
+.mlbl{font-size:10px;font-weight:600;color:var(--txt2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.mval{font-size:13px;line-height:1.5;}
+.mval.ft{background:var(--surf2);padding:10px 12px;border-radius:6px;border-left:3px solid var(--acc);font-size:12px;white-space:pre-wrap;}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.ml{color:var(--acc2);text-decoration:none;font-size:12px;}
+.tbox{background:var(--bg);border:1px solid var(--brd);border-radius:6px;padding:10px 12px;font-size:11px;color:var(--txt2);line-height:1.6;}
+.sz{background:var(--surf);border:2px dashed var(--brd);border-radius:12px;padding:32px;text-align:center;cursor:pointer;}
+.sz:hover{border-color:var(--acc);}
+.btn{padding:8px 16px;border-radius:8px;border:1px solid var(--brd);background:var(--acc);color:#fff;font-size:13px;font-weight:600;cursor:pointer;}
+.btn.sec{background:var(--surf2);color:var(--txt);}
+.slog{background:var(--bg);border:1px solid var(--brd);border-radius:8px;padding:12px;margin-top:16px;font-size:11px;font-family:monospace;color:var(--txt2);max-height:200px;overflow-y:auto;display:none;}
+.slog.vis{display:block;}
+.lok{color:#34d399;} .lwarn{color:var(--mr);} .lerr{color:var(--hr);}
+.empty{text-align:center;padding:40px;color:var(--txt2);}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="brand">Lighthouse</div>
+  <div class="tab active" data-view="team">Base de Datos</div>
+  <div class="tab" data-view="search">Buscar Regla</div>
+  <div class="tab" data-view="dev">Dev / Sync</div>
+  <div class="sp"></div>
+  <div class="kb-badge">KB: <span id="nav-count">0</span> reglas</div>
+</nav>
+<div class="view active" id="view-team">
+  <div class="stats">
+    <div class="sc tot"><div class="lbl">Total</div><div class="val" id="stat-total">0</div></div>
+    <div class="sc hr"><div class="lbl">TP High Risk</div><div class="val" id="stat-hr">0</div></div>
+    <div class="sc mr"><div class="lbl">TP MR/LR</div><div class="val" id="stat-mr">0</div></div>
+    <div class="sc fp"><div class="lbl">False Positive</div><div class="val" id="stat-fp">0</div></div>
+  </div>
+  <div class="sbar">
+    <input class="sinp" id="tsearch" placeholder="Buscar por producto, ASIN, tema..." type="text">
+    <select class="fsel" id="tcls">
+      <option value="">Todas las clasificaciones</option>
+      <option value="HR">TP High Risk</option>
+      <option value="MR">TP Medium/Low</option>
+      <option value="FP">False Positive</option>
+    </select>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>ID</th><th>Fecha</th><th>Clasif.</th><th>Canal</th><th>Tema</th><th>Decision Clave</th><th>Fuente</th></tr></thead>
+      <tbody id="tbody"><tr><td colspan="7" class="empty">Cargando KB...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+<div class="view" id="view-search">
+  <div style="max-width:600px;margin:0 auto;">
+    <h2 style="margin-bottom:16px">Buscar en KB de Cristina</h2>
+    <input class="sinp" id="s-asin" placeholder="ASIN" type="text" style="width:100%;margin-bottom:8px">
+    <input class="sinp" id="s-prod" placeholder="Descripcion del producto" type="text" style="width:100%;margin-bottom:12px">
+    <button class="btn" id="btn-search" style="width:100%;padding:10px">Buscar en KB de Cristina</button>
+    <div id="s-results" style="margin-top:20px"></div>
+  </div>
+</div>
+<div class="view" id="view-dev">
+  <h2 style="margin-bottom:16px">Dev / Sincronizacion KB</h2>
+  <div class="sz" id="sync-zone">
+    <p>Arrastra GPSR_Updates_Cristina_Josan.xlsx aqui o haz clic para seleccionarlo</p><br>
+    <button class="btn" onclick="document.getElementById('finput').click();event.stopPropagation()">Seleccionar archivo</button>
+    <input type="file" id="finput" accept=".xlsx,.xls,.csv" style="display:none">
+  </div>
+  <div class="slog" id="slog"></div>
+  <div style="margin-top:20px;display:flex;gap:10px;">
+    <button class="btn sec" id="btn-clear" style="color:#ef4444">Limpiar KB</button>
+  </div>
+</div>
+<div class="mo" id="modal-overlay">
+  <div class="modal">
+    <div class="mh"><div class="mt" id="mt"></div><button class="mc" id="mc">x</button></div>
+    <div id="mb"></div>
+  </div>
+</div>
+<script>
+let kb=[],filtered=[];
+(async()=>{await loadKB();renderTable(kb);updateStats(kb);})();
+async function loadKB(){return new Promise(r=>{if(typeof chrome!='undefined'&&chrome.runtime){chrome.runtime.sendMessage({type:'LIGHTHOUSE_GET_KB'},(res)=>{kb=(res&&res.kb)?res.kb:[];document.getElementById('nav-count').textContent=kb.length;r();});}else{kb=JSON.parse(localStorage.getItem('lighthouse_kb')||'[]');document.getElementById('nav-count').textContent=kb.length;r();}});}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab,.view').forEach(x=>x.classList.remove('active'));t.classList.add('active');document.getElementById('view-'+t.dataset.view).classList.add('active');}));
+function updateStats(d){document.getElementById('stat-total').textContent=d.length;document.getElementById('stat-hr').textContent=d.filter(r=>cm(r,'HR')).length;document.getElementById('stat-mr').textContent=d.filter(r=>cm(r,'MR')||cm(r,'LR')).length;document.getElementById('stat-fp').textContent=d.filter(r=>cm(r,'FP')).length;}
+function cm(r,t){return(r.classification||r.categoria||'').toUpperCase().includes(t);}
+function gb(r){const c=(r.classification||r.categoria||'').toUpperCase();if(c.includes('HR'))return'<span class="badge bhr">TP HR</span>';if(c.includes('MR'))return'<span class="badge bmr">TP MR</span>';if(c.includes('LR'))return'<span class="badge blr">LR</span>';if(c.includes('FP'))return'<span class="badge bfp">FP</span>';return`<span class="badge">${c||'-'}</span>`;}
+function gcb(r){const c=(r.channel||r.canal||'').toLowerCase();if(c.includes('slack'))return'<span class="badge bsl">Slack</span>';if(c.includes('outlook'))return'<span class="badge bol">Outlook</span>';return'-';}
+function renderTable(d){const tb=document.getElementById('tbody');if(!d.length){tb.innerHTML='<tr><td colspan="7" class="empty">No hay registros. Carga el Excel en Dev/Sync.</td></tr>';return;}tb.innerHTML=d.map((r,i)=>`<tr onclick="openModal(${i})"><td style="color:var(--txt2);font-size:11px">${r.id||i+1}</td><td style="color:var(--txt2);font-size:11px;white-space:nowrap">${fd(r.date||r.fecha_comunicado)}</td><td>${gb(r)}</td><td>${gcb(r)}</td><td><span class="tdc" title="${esc(r.subject||r.asunto||'')}">${esc(r.subject||r.asunto||'-')}</span></td><td><span class="tdc">${esc(r.key_decision||r.resumen||r.summary||'-')}</span></td><td>${r.permalink?`<a class="ml" href="${r.permalink}" target="_blank" onclick="event.stopPropagation()">Link</a>`:'-'}</td></tr>`).join('');}
+function applyFilters(){const q=document.getElementById('tsearch').value.toLowerCase(),c=document.getElementById('tcls').value;filtered=kb.filter(r=>{const t=[r.id,r.subject,r.asunto,r.summary,r.resumen,r.key_decision,r.applies_to,r.asins].join(' ').toLowerCase();return(!q||t.includes(q))&&(!c||cm(r,c));});renderTable(filtered);updateStats(filtered);}
+document.getElementById('tsearch').addEventListener('input',applyFilters);
+document.getElementById('tcls').addEventListener('change',applyFilters);
+function openModal(i){const d=filtered.length?filtered:kb;const r=d[i];if(!r)return;document.getElementById('mt').textContent=r.subject||r.asunto||'Detalle';document.getElementById('mb').innerHTML=`<div class="mrow" style="margin-bottom:14px"><div><div class="mlbl">Clasificacion</div><div class="mval">${gb(r)} ${esc(r.classification||r.categoria||'')}</div></div><div><div class="mlbl">Canal/Fecha</div><div class="mval">${gcb(r)} ${fd(r.date||r.fecha_comunicado)}</div></div></div><div class="mlbl">Resumen</div><div class="mval" style="margin-bottom:12px">${esc(r.summary||r.resumen||'-')}</div>${r.full_text?`<div class="mlbl">Comunicado</div><div class="mval ft" style="margin-bottom:12px">${esc(r.full_text)}</div>`:''} ${r.key_decision?`<div class="mlbl">Decision Clave</div><div class="mval" style="font-weight:600;color:var(--acc2);margin-bottom:12px">${esc(r.key_decision)}</div>`:''} ${r.asins?`<div class="mlbl">ASINs</div><div class="mval" style="font-family:monospace;font-size:11px;margin-bottom:12px">${esc(r.asins)}</div>`:''} ${r.permalink?`<div class="mlbl">Fuente</div><div class="mval"><a class="ml" href="${r.permalink}" target="_blank">Ver fuente</a></div>`:''} ${r.notes?`<div class="mlbl" style="margin-top:12px">Trazabilidad</div><div class="tbox">${esc(r.notes)}</div>`:''} <div class="mlbl" style="margin-top:12px">Compilado por</div><div class="mval" style="color:var(--txt2);font-size:11px">adrialob - Lighthouse</div>`;document.getElementById('modal-overlay').classList.add('open');}
+document.getElementById('mc').addEventListener('click',()=>document.getElementById('modal-overlay').classList.remove('open'));
+document.getElementById('modal-overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)e.target.classList.remove('open');});
+document.getElementById('btn-search').addEventListener('click',runSearch);
+document.getElementById('s-asin').addEventListener('keydown',e=>e.key==='Enter'&&runSearch());
+document.getElementById('s-prod').addEventListener('keydown',e=>e.key==='Enter'&&runSearch());
+function runSearch(){const asin=document.getElementById('s-asin').value.trim(),prod=document.getElementById('s-prod').value.trim().toLowerCase(),c=document.getElementById('s-results');if(!asin&&!prod){c.innerHTML='<div style="color:var(--txt2)">Ingresa un ASIN o descripcion.</div>';return'}const res=[];for(const r of kb){let s=0;const t=[r.subject,r.asunto,r.summary,r.resumen,r.full_text,r.applies_to,r.key_decision].join(' ').toLowerCase();if(asin&&(r.asins||'').toLowerCase().includes(asin.toLowerCase()))s+=100;if(prod){for(const w of prod.split(' ').filter(w=>w.length>3))if(t.includes(w))s+=10;}if(s>0)res.push({...r,_score:s});}res.sort((a,b)=>b._score-a._score);if(!res.length){c.innerHTML='<div style="color:var(--txt2);text-align:center;padding:20px">No se encontraron reglas para este producto.</div>';return;}filtered=res;c.innerHTML=res.slice(0,5).map((r,i)=>`<div style="background:var(--surf);border:1px solid var(--brd);border-radius:10px;padding:14px;margin-bottom:10px;cursor:pointer" onclick="openModal(${i})">${gb(r)} <strong>${esc(r.subject||r.asunto||'')}</strong><br><div style="font-size:11px;color:var(--txt2);margin-top:4px">${esc((r.key_decision||r.resumen||'').substring(0,150))}</div><div style="font-size:11px;color:var(--txt2);margin-top:4px">Cristina Josan - ${fd(r.date||r.fecha_comunicado)}</div></div>`).join('');}
+const finput=document.getElementById('finput'),sz=document.getElementById('sync-zone');
+sz.addEventListener('click',()=>finput.click());
+sz.addEventListener('dragover',e=>{e.preventDefault();sz.style.borderColor='var(--acc)';});
+sz.addEventListener('dragleave',()=>sz.style.borderColor='');
+sz.addEventListener('drop',e=>{e.preventDefault();sz.style.borderColor='';if(e.dataTransfer.files[0])processFile(e.dataTransfer.files[0]);});
+finput.addEventListener('change',()=>{if(finput.files[0])processFile(finput.files[0]);});
+function logSync(msg,type=''){const log=document.getElementById('slog');log.classList.add('vis');const l=document.createElement('div');l.className=type?`l${type}`:'';l.textContent=`[${new Date().toLocaleTimeString()}] ${msg}`;log.appendChild(l);log.scrollTop=log.scrollHeight;}
+async function processFile(file){logSync(`Procesando: ${file.name}...`);if(file.name.endsWith('.csv')){const t=await file.text();parseCSV(t);}else{logSync('Para .xlsx usa sync_to_extension.py y carga el JSON generado','warn');}}
+function parseCSV(text){const lines=text.split('\n').filter(l=>l.trim());if(lines.length<2){logSync('CSV invalido','err');return;}const headers=lines[0].split(',').map(h=>h.trim().replace(/"/g,'').toLowerCase());const records=[];for(let i=1;i<lines.length;i++){const vals=lines[i].match(/(".*?"|[^,]+)/g)||[];const row={};headers.forEach((h,j)=>{row[h]=(vals[j]||'').replace(/"/g,'').trim();});if(row.id||row.subject||row.asunto)records.push(normalizeRow(row));}logSync(`Parseados ${records.length} registros`,'ok');syncKB(records);}
+function normalizeRow(r){return{id:r.id||'',date:r['fecha comunicado']||r.date||'',channel:r.canal||r.channel||'Slack',sender_login:r['login remitente']||'cibotarc',sender_name:r['nombre remitente']||'Cristina Josan',subject:r['asunto/tema']||r.subject||r.asunto||'',classification:r.categoria||r.classification||'',summary:r['resumen ejecutivo']||r.summary||r.resumen||'',full_text:r['comunicado completo']||r.full_text||'',asins:r['asins/ejemplos']||r.asins||'',permalink:r['links/referencias']||r.permalink||'',applies_to:r['aplica a']||r.applies_to||'',compiled_date:r['fecha compilacion']||'',notes:r['notas adicionales']||r.notes||'',key_decision:r['observacion/decision clave (en)']||r.key_decision||''};}
+async function syncKB(records){if(typeof chrome!='undefined'&&chrome.runtime){chrome.runtime.sendMessage({type:'LIGHTHOUSE_SYNC_KB',payload:records},(res)=>{if(res&&res.ok){logSync(`KB sincronizada: ${res.count} reglas`,'ok');kb=records;document.getElementById('nav-count').textContent=kb.length;renderTable(kb);updateStats(kb);}else logSync('Error al sincronizar','err');});}else{localStorage.setItem('lighthouse_kb',JSON.stringify(records));kb=records;document.getElementById('nav-count').textContent=kb.length;renderTable(kb);updateStats(kb);logSync(`KB guardada localmente: ${records.length} reglas`,'ok');}}
+document.getElementById('btn-export').addEventListener('click',()=>{const b=new Blob([JSON.stringify(kb,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`lighthouse_kb_${new Date().toISOString().slice(0,10)}.json`;a.click();});
+document.getElementById('btn-clear').addEventListener('click',()=>{if(!confirm('Borrar toda la KB?`))return;if(typeof chrome!='undefined'&&chrome.runtime)chrome.storage.local.remove(['lighthouse_kb','lighthouse_kb_version']);else localStorage.removeItem('lighthouse_kb');kb=[];filtered=[];document.getElementById('nav-count').textContent='0';renderTable(kb);updateStats(kb);logSync('KB limpiada','warn');});
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fd(d){if(!d)return'-';try{return new Date(d).toLocaleDateString('es',{day:'2-digit',month:'short',year:'numeric'});}catch{return String(d);}}
+</script>
+</body>
+</html>
