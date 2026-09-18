@@ -1,0 +1,14 @@
+# Excel source y backups (datos sensibles)
+*.xlsx
+*.xls
+
+# Archivos temporales de sync
+kb_sync_plan.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc

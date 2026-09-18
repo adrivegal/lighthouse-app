@@ -1,0 +1,218 @@
+{
+  "001": {
+    "docId": "37474aad-c6f8-4527-a5f5-5d1395085d7f",
+    "hash": "b7cdf351bb57b9b5dc6edc691480114a",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\001.txt"
+  },
+  "002": {
+    "docId": "e12e6a23-d026-4988-90f3-cb9618ecc4b1",
+    "hash": "7febf48bdc875f2ec12b4f2c03bf4e20",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\002.txt"
+  },
+  "003": {
+    "docId": "f2328b80-de8b-46ac-9874-1a423d0c03ea",
+    "hash": "fb8b4e08b8d8bcbe6e2bf602f168965e",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\003.txt"
+  },
+  "004": {
+    "docId": "3ff05d3b-37a5-4cce-a4a8-2bb5af015f71",
+    "hash": "61138b0b8df9cb8bcab93606a95f516b",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\004.txt"
+  },
+  "005": {
+    "docId": "7385ac92-dc8c-4222-a107-e37cbc2ad123",
+    "hash": "e5ecfbc7723168da434d28fb640b8b98",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\005.txt"
+  },
+  "023": {
+    "docId": "577b5fc9-c5ac-4da4-9b3d-b567d0b96f0c",
+    "hash": "ed5efe2120701182ea0bd598535d15f8",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\023.txt"
+  },
+  "024": {
+    "docId": "11442cc6-1d66-4f60-8bed-03af082be43a",
+    "hash": "a9cc00f5fddaa0b891b6ca2366a6cd6e",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\024.txt"
+  },
+  "025": {
+    "docId": "37cf7aa6-dd61-4e17-9af2-e299c096d3eb",
+    "hash": "0cbae62903658bea23ee986ef64d53a6",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\025.txt"
+  },
+  "030": {
+    "docId": "cc41be6e-ca4f-4347-bb5c-11eef6d5b92b",
+    "hash": "a4023432e4ca21f652d059217768177d",
+    "estado": "PENDING",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\030.txt"
+  },
+  "033": {
+    "docId": "c420e8d0-6e3b-4ff6-ac85-b486d3345ace",
+    "hash": "f04abdf579a351b21afa8fe5736aa076",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\033.txt"
+  },
+  "034": {
+    "docId": "874a9870-5e62-4027-97ab-76591474bf1b",
+    "hash": "1807ea4ee29dc185d3447060019951e8",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\034.txt"
+  },
+  "035": {
+    "docId": "da3a6601-9353-414f-9c3e-3048d22d3082",
+    "hash": "eeb3b97321bac95431e2f6fa01d3d339",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\035.txt"
+  },
+  "036": {
+    "docId": "d429e02d-fd53-4fc8-bcc6-720daa4bdfe7",
+    "hash": "4cad4e3100ecc3930a62377c60ca33f8",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\036.txt"
+  },
+  "37": {
+    "docId": "6d35a52a-07c8-44cb-83d5-17e7acb5986f",
+    "hash": "848d12aed0efef323c8a5b4d80da301c",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\37.txt"
+  },
+  "38": {
+    "docId": "4e9f0d3f-5ec4-40a0-a4a8-0678f13e7a62",
+    "hash": "6f1f769992a668cb0ef01aa3c27b0b41",
+    "estado": "PENDING",
+    "path": "C:\\\\Users\\\\adrialob\\\\Documents\\\\Lighthouse Base de datos\\\\kb_sync\\\\38.txt"
+  },
+  "039": {
+    "docId": "a62dd651-714f-49a2-b55e-b15605095bfd",
+    "hash": "a3b4bf0b9e6f89c88cc45539604ac876",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\039.txt"
+  },
+  "040": {
+    "docId": "eaaa329f-5497-4a3c-befe-10f05aa4126a",
+    "hash": "6bc31247ef10ef8ee8ef896403ebe638",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\040.txt"
+  },
+  "041": {
+    "docId": "447cc7aa-9874-421a-abe8-33a68b25c38f",
+    "hash": "d50463a35a129ff58cab2d90898f6252",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\041.txt"
+  },
+  "042": {
+    "docId": "affbb2be-4184-49e6-b76f-7a0823415e75",
+    "hash": "4f2d26ec29694a3753534c60714afda8",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\042.txt"
+  },
+  "043": {
+    "docId": "1b959bae-5f1e-4315-99f4-0b0015d17665",
+    "hash": "a571c55a27903d399790ad8d32205126",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\043.txt"
+  },
+  "044": {
+    "docId": "e801773c-9d1b-4d4b-b448-fad62757c288",
+    "hash": "63a4164cf39305368fb8c157bf4945d7",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\044.txt"
+  },
+  "045": {
+    "docId": "05cddbb3-bc2e-47e3-8abd-dbeefc2a3332",
+    "hash": "17e2976b9863a6eb543f697e770784d5",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\045.txt"
+  },
+  "046": {
+    "docId": "2d150af6-2414-4bf8-8756-05556e31b512",
+    "hash": "9c2fbc5ed76407085842db2797129920",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\046.txt"
+  },
+  "047": {
+    "docId": null,
+    "hash": "a279f7da7a5fa7c7dea2884684284e4e",
+    "estado": "HISTORICO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\047.txt"
+  },
+  "045-UPD": {
+    "docId": "777ef543-87e8-4a27-b27f-059e7090aaf0",
+    "hash": "ba2aa4ea3959e12f86c06f8b5865172e",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\045-UPD.txt"
+  },
+  "048": {
+    "docId": "cdc8d625-82f0-4acd-af53-6eca1f7e0239",
+    "hash": "0252389c0d0466b892fb9e0f44767ee2",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\048.txt"
+  },
+  "049": {
+    "docId": "7d2a0bb9-e7c7-4296-a9c2-3892b799ae27",
+    "hash": "112cd55f4d034a2066bab4d1a916f3e9",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\049.txt"
+  },
+  "050": {
+    "docId": "d42326bf-39c2-4219-9bec-2a8817852e5f",
+    "hash": "52b9708e728c47ff8e95dddc8507c400",
+    "estado": "APROBADO",
+    "path": "C:\\Users\\adrialob\\Documents\\Lighthouse Base de datos\\kb_sync\\050.txt"
+  },
+  "51": {
+    "docId": "475be5d8-48e9-4e57-ada0-7a9ac32f4f6e",
+    "hash": "9d55dc19f4f76650bdca9cc8e9ce204a",
+    "estado": "APROBADO",
+    "path": "C:\\\\Users\\\\adrialob\\\\Documents\\\\Lighthouse Base de datos\\\\kb_sync\\\\51.txt"
+  },
+  "52": {
+    "docId": "8ab24e03-79d0-4969-8ad6-b30ef48e9ff0",
+    "hash": "7df462233f9f6cb13bbade471adea507",
+    "estado": "APROBADO",
+    "path": "C:\\\\Users\\\\adrialob\\\\Documents\\\\Lighthouse Base de datos\\\\kb_sync\\\\52.txt"
+  },
+  "53": {
+    "docId": "54ddbb75-5a8d-4759-92e2-62f47a16c26e",
+    "hash": "8aa6ea73a52e428c4e4b51f292190519",
+    "estado": "APROBADO",
+    "path": "C:\\\\Users\\\\adrialob\\\\Documents\\\\Lighthouse Base de datos\\\\kb_sync\\\\53.txt"
+  },
+  "54": {
+    "docId": "06ee5c0b-1459-4c52-afe2-7a3c7ff6455c",
+    "hash": "b8c13b786ab1297148422a4c31679aa7",
+    "estado": "APROBADO",
+    "path": "C:\\\\Users\\\\adrialob\\\\Documents\\\\Lighthouse Base de datos\\\\kb_sync\\\\54.txt"
+  },
+  "55": {
+    "docId": "dcf0ae83-5201-4492-bd4c-d580fb90728c",
+    "hash": "53d5c8c0148f066abc2f85cf13ac032c",
+    "estado": "APROBADO",
+    "path": "C:\\\\Users\\\\adrialob\\\\Documents\\\\Lighthouse Base de datos\\\\kb_sync\\\\55.txt"
+  },
+  "56": {
+    "docId": "dd0ca433-d920-43fd-bcaa-38a6a5c9fa6f",
+    "hash": "ccdf7590b69c48e9f41fbc6e0d4431bf",
+    "estado": "APROBADO",
+    "path": "C:\\\\Users\\\\adrialob\\\\Documents\\\\Lighthouse Base de datos\\\\kb_sync\\\\56.txt"
+  },
+  "57": {
+    "docId": "e49c6254-e825-440a-a18d-486d25eb6b76",
+    "hash": "0ca90be7423a142614ec5562bf057a53",
+    "estado": "APROBADO",
+    "path": "C:\\\\Users\\\\adrialob\\\\Documents\\\\Lighthouse Base de datos\\\\kb_sync\\\\57.txt"
+  },
+  "58": {
+    "docId": "c77bdc0f-1309-4a00-b142-45294c0e385f",
+    "hash": "ecc849e7f806c8971cb0b05f4d351388",
+    "estado": "APROBADO",
+    "path": "C:\\\\Users\\\\adrialob\\\\Documents\\\\Lighthouse Base de datos\\\\kb_sync\\\\58.txt"
+  }
+}
